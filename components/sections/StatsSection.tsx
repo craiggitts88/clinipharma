@@ -4,109 +4,91 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 interface Stat {
-  value: number
+  prefix?: string
+  value: number | null
   suffix: string
   label: string
-  description: string
+  sub: string
 }
 
 const stats: Stat[] = [
   {
     value: 5,
     suffix: '',
-    label: 'Clinics',
-    description: 'Across West Wales — Llandeilo, Tumble, Cross Hands, Richmond Terrace & Carmarthen',
+    label: 'branches',
+    sub: 'Across West Wales',
   },
   {
     value: 27,
     suffix: '+',
-    label: 'Conditions treated',
-    description: 'NHS Common Ailment Service — walk in, no appointment needed',
+    label: 'conditions treated',
+    sub: 'NHS Common Ailment Service',
   },
   {
-    value: 0,
+    prefix: 'No',
+    value: null,
     suffix: '',
     label: 'GP referral needed',
-    description: 'Our independent prescribers assess, diagnose and prescribe in a single visit',
+    sub: 'Independent prescribers on staff',
   },
   {
     value: 1,
     suffix: ' visit',
-    label: 'From assessment to prescription',
-    description: 'Same-day treatment — no waiting weeks for a GP appointment',
+    label: 'assessment to prescription',
+    sub: 'Same-day clinical treatment',
   },
 ]
 
-function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
+function Counter({ value, suffix, prefix }: { value: number | null; suffix: string; prefix?: string }) {
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-50px' })
+  const inView = useInView(ref, { once: true, margin: '-40px' })
 
   useEffect(() => {
-    if (!inView) return
-    const duration = 1400
-    const steps = 60
-    const increment = value / steps
-    let current = 0
-    const timer = setInterval(() => {
-      current += increment
-      if (current >= value) {
-        setCount(value)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(current))
-      }
-    }, duration / steps)
-    return () => clearInterval(timer)
+    if (!inView || value === null) return
+    const steps = 50
+    const inc = value / steps
+    let cur = 0
+    const t = setInterval(() => {
+      cur += inc
+      if (cur >= value) { setCount(value); clearInterval(t) }
+      else setCount(Math.floor(cur))
+    }, 900 / steps)
+    return () => clearInterval(t)
   }, [inView, value])
 
-  return (
-    <span ref={ref}>
-      {value === 0 ? 'No' : count}
-      {value !== 0 && suffix}
-    </span>
-  )
+  if (prefix) return <span ref={ref}>{prefix}</span>
+  return <span ref={ref}>{count}{suffix}</span>
 }
 
 export default function StatsSection() {
   return (
-    <section className="py-20 bg-deep-navy" id="stats">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section className="py-0 bg-white" id="stats">
+      {/* Top border accent */}
+      <div className="h-px bg-gradient-to-r from-transparent via-clinic-teal/40 to-transparent" />
 
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="section-label mb-3">Why CliniPharma?</p>
-          <h2 className="section-heading-light">
-            Clinical care,{' '}
-            <span className="text-clinic-teal">without the wait</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat, i) => (
+      <div className="container">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
             <motion.div
-              key={stat.label}
-              className="glass-card rounded-2xl p-8 text-center"
-              initial={{ opacity: 0, y: 30 }}
+              key={s.label}
+              className={`py-12 px-8 text-center ${i < stats.length - 1 ? 'border-r border-gray-100 last:border-r-0' : ''}`}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
             >
-              <div className="text-5xl font-bold text-clinic-teal mb-2 tracking-tight">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              <div className="text-4xl lg:text-5xl font-bold text-deep-navy tracking-tight mb-2 tabular-nums">
+                <Counter value={s.value} suffix={s.suffix} prefix={s.prefix} />
               </div>
-              <div className="text-white font-semibold text-lg mb-3">{stat.label}</div>
-              <p className="text-cool-slate text-sm leading-relaxed">{stat.description}</p>
+              <div className="text-sm font-semibold text-deep-navy mb-1 capitalize">{s.label}</div>
+              <div className="text-xs text-cool-slate">{s.sub}</div>
             </motion.div>
           ))}
         </div>
       </div>
+
+      <div className="h-px bg-gradient-to-r from-transparent via-gray-100 to-transparent" />
     </section>
   )
 }

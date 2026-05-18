@@ -1,114 +1,104 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { IconShieldCheck, IconMedCross, IconUser, IconBuilding } from '@/components/Icons'
 
 const trustItems = [
   {
+    Icon: IconShieldCheck,
     label: 'GPhC Registered',
     detail: 'Nigel Williams · GPhC No. 2032938',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <path d="M16 3 L29 7 L29 17 Q29 25 16 30 Q3 25 3 17 L3 7 Z" fill="#0A1F3C" stroke="#00C49A" strokeWidth="1.5"/>
-        <path d="M10 16l4 4 8-8" stroke="#00C49A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
   },
   {
+    Icon: IconMedCross,
     label: 'NHS Wales Partner',
     detail: 'Common Ailment Service provider',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <rect x="2" y="2" width="28" height="28" rx="5" fill="#005EB8"/>
-        <rect x="13" y="5" width="6" height="22" rx="2" fill="white"/>
-        <rect x="5" y="13" width="22" height="6" rx="2" fill="white"/>
-      </svg>
-    ),
   },
   {
+    Icon: IconUser,
     label: 'Qualified Prescribers',
     detail: 'Pharmacist Independent Prescribers on all sites',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <circle cx="16" cy="12" r="6" stroke="#00C49A" strokeWidth="2"/>
-        <path d="M5 28c0-6.075 4.925-11 11-11s11 4.925 11 11" stroke="#00C49A" strokeWidth="2" strokeLinecap="round"/>
-      </svg>
-    ),
   },
   {
+    Icon: IconBuilding,
     label: 'Company Registered',
     detail: 'Reg. No. 03546075 · England & Wales',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <rect x="4" y="8" width="24" height="18" rx="3" stroke="#00C49A" strokeWidth="2"/>
-        <path d="M11 8V6a5 5 0 0110 0v2" stroke="#00C49A" strokeWidth="2"/>
-        <circle cx="16" cy="17" r="2" fill="#00C49A"/>
-      </svg>
-    ),
   },
 ]
 
 export default function TrustSection() {
   return (
-    <section className="py-20 bg-cloud-white" id="about">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section className="section bg-white" id="about">
+      <div className="container">
 
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <p className="section-label mb-3">Accreditation &amp; Trust</p>
-          <h2 className="section-heading">
-            Clinical expertise you can{' '}
-            <span className="text-clinic-teal">count on</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        {/* Trust grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 rounded-2xl overflow-hidden mb-20">
           {trustItems.map((item, i) => (
             <motion.div
               key={item.label}
-              className="glass-card-light rounded-2xl p-6 flex flex-col items-center text-center gap-4"
-              initial={{ opacity: 0, y: 25 }}
+              className="bg-white p-8 flex flex-col gap-4"
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.1 }}
-              whileHover={{ y: -3 }}
+              transition={{ delay: i * 0.1 }}
             >
-              <div>{item.icon}</div>
+              <div className="icon-box icon-box-teal w-11 h-11 rounded-xl">
+                <item.Icon size={20} />
+              </div>
               <div>
-                <p className="font-bold text-deep-navy text-base mb-1">{item.label}</p>
-                <p className="text-cool-slate text-sm">{item.detail}</p>
+                <p className="font-bold text-deep-navy text-sm mb-1">{item.label}</p>
+                <p className="text-gray-400 text-xs leading-relaxed">{item.detail}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Mission statement banner */}
+        {/* Mission */}
         <motion.div
-          className="relative rounded-3xl bg-deep-navy overflow-hidden p-10 text-center"
-          initial={{ opacity: 0, y: 30 }}
+          className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 50% 50%, #00C49A 1px, transparent 1px)',
-              backgroundSize: '30px 30px',
-            }}
-          />
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <p className="section-label mb-4">Our Mission</p>
-            <blockquote className="text-2xl sm:text-3xl font-bold text-white leading-snug mb-6">
-              "Be the first port of call — before the GP,
-              before A&amp;E, before suffering at home."
-            </blockquote>
-            <p className="text-cool-slate leading-relaxed">
-              CliniPharma is redefining community pharmacy — combining independent prescribing,
-              clinical expertise, and accessible care to put patients first.
+          <div>
+            <p className="label mb-4">Our Approach</p>
+            <div className="divider-teal mb-6" />
+            <h2 className="h-display text-4xl lg:text-5xl text-deep-navy mb-6">
+              The first port of call —{' '}
+              <span className="text-clinic-teal">before the GP</span>
+            </h2>
+            <p className="text-gray-500 leading-relaxed text-lg">
+              CliniPharma is redefining community pharmacy — combining independent
+              prescribing, clinical expertise, and accessible care to put patients first.
+              We exist so that no one has to suffer at home waiting for a GP appointment
+              when treatment is available today.
             </p>
+          </div>
+
+          {/* Pillars */}
+          <div className="space-y-1">
+            {[
+              { n: '01', title: 'Come to us first',       body: 'Before the GP, before A&E, before suffering at home.' },
+              { n: '02', title: 'Treat today',             body: 'Same-day assessment and prescription — no waiting weeks.' },
+              { n: '03', title: 'No referral needed',      body: 'Independent prescribers act without a GP referral.' },
+              { n: '04', title: 'NHS & Private pathways',  body: 'Both funded options available at every branch.' },
+            ].map((p, i) => (
+              <motion.div
+                key={p.n}
+                className="flex gap-5 p-5 rounded-xl hover:bg-cloud-white transition-colors group"
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+              >
+                <span className="text-xs font-bold tracking-widest text-cool-slate mt-1 w-6 shrink-0">{p.n}</span>
+                <div>
+                  <p className="font-semibold text-deep-navy text-sm mb-1 group-hover:text-clinic-teal transition-colors">{p.title}</p>
+                  <p className="text-gray-400 text-sm">{p.body}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
