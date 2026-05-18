@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-navy:   #0A1F3C;
+  --clinic-teal: #00C49A;
+  --cool-slate:  #8899BB;
+  --near-black:  #0A0A14;
+  --cloud-white: #F0F4FA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cloud-white text-deep-navy antialiased;
+  }
+
+  ::selection {
+    background: #00C49A33;
+    color: #0A1F3C;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00C49A;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 24px rgba(10, 31, 60, 0.08);
+  }
+
+  .teal-glow {
+    box-shadow: 0 0 40px rgba(0, 196, 154, 0.25);
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-cool-slate hover:text-white transition-colors duration-200 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--clinic-teal);
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-clinic-teal text-deep-navy font-bold text-sm px-6 py-3 rounded-full transition-all duration-200 hover:shadow-teal-glow hover:scale-105 active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-white/20 text-white font-medium text-sm px-6 py-3 rounded-full transition-all duration-200 hover:border-clinic-teal hover:text-clinic-teal;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-clinic-teal;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-deep-navy;
+  }
+
+  .section-heading-light {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white;
+  }
+}
+
+/* Floating geometric shapes for hero */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-22px) rotate(6deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(18px) rotate(-4deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.6; }
+  50%  { transform: scale(1.05); opacity: 0.3; }
+  100% { transform: scale(0.95); opacity: 0.6; }
+}
+
+.float-a { animation: float 9s ease-in-out infinite; }
+.float-b { animation: float 7s ease-in-out infinite 1.5s; }
+.float-c { animation: float-reverse 8s ease-in-out infinite 0.8s; }
+.float-d { animation: float 11s ease-in-out infinite 3s; }
+.pulse-ring { animation: pulse-ring 4s ease-in-out infinite; }

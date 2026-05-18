@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 30 152 143" width="152" height="143" role="img" aria-label="CliniPharma icon">
+  <!-- Shield mark -->
+  <path d="M130 38 L198 38 L198 108 Q198 148 130 165 Q62 148 62 108 L62 38 Z" fill="#0A1F3C"/>
+  <!-- Inner bevel stroke -->
+  <path d="M130 42 L193 42 L193 108 Q193 145 130 160 Q67 145 67 108 L67 42 Z" fill="none" stroke="#112848" stroke-width="1.5"/>
+  <!-- Cross / plus mark — vertical bar -->
+  <rect x="124" y="66" width="13" height="64" rx="3.5" fill="#00C49A"/>
+  <!-- Cross / plus mark — horizontal bar -->
+  <rect x="98" y="92" width="64" height="13" rx="3.5" fill="#00C49A"/>
+</svg>

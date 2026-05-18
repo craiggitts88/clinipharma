@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="CliniPharma">
+  <!-- Shield — scaled to 32×32 grid from spec coords -->
+  <!-- Original: x62-198 (w136), y38-165 (h127). Scale factor: 32/136 = 0.235 for x, 32/127 = 0.252 for y -->
+  <!-- Simplified redraw at 32px -->
+  <path d="M16 2 L30 2 L30 17 Q30 27 16 31 Q2 27 2 17 L2 2 Z" fill="#0A1F3C"/>
+  <!-- Inner bevel -->
+  <path d="M16 4 L27 4 L27 17 Q27 25 16 29 Q5 25 5 17 L5 4 Z" fill="none" stroke="#112848" stroke-width="1"/>
+  <!-- Cross — vertical bar, proportional to spec (13/136 × 32 ≈ 3px wide, 64/127 × 32 ≈ 16px tall) -->
+  <rect x="14.5" y="8.5" width="3" height="16" rx="1" fill="#00C49A"/>
+  <!-- Cross — horizontal bar -->
+  <rect x="8.5" y="14.5" width="16" height="3" rx="1" fill="#00C49A"/>
+</svg>
